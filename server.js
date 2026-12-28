@@ -1,30 +1,23 @@
-const express = require("express");
-const cors = require("cors");
 const mongoose = require("mongoose");
-const coursesRouter = require("./routes/courses");
-const mongoDBuri = "mongodb+srv://hamdy-mini-twitter:lb2K24Uzy3o23maZ@lab9.at1za7t.mongodb.net/";
+const app = require("./app");
 
-const app = express();
-app.use(cors());
-app.use(express.json());
-app.use("/courses", coursesRouter);
-
-const DatabaseConnect = async () => {
-    try{
-        await mongoose.connect(mongoDBuri);
-        console.log("successful connection to MongoDB");
-    }
-    catch(error){
-        throw error;
-    }
-}
+const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI;
 
 async function main(){
-    await DatabaseConnect();
+    if (!MONGO_URI) {
+        throw new Error("MONGO_URI environment variable is not set");
+    }
 
-    app.listen(3000, () => {
-        console.log("Server running on http://localhost:3000")
+    await mongoose.connect(MONGO_URI);
+    console.log("successful connection to MongoDB");
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
     });
 }
 
-main();
+main().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+});

@@ -1,0 +1,2 @@
+PORT=5000
+MONGO_URI=mongodb+srv://hamdy-mini-twitter:lb2K24Uzy3o23maZ@lab9.at1za7t.mongodb.net/

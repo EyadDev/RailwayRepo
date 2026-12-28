@@ -3,7 +3,15 @@
 When you're ready, start your application by running:
 `docker compose up --build`.
 
-Your application will be available at http://localhost:3000.
+Your application will be available at http://localhost:5000.
+
+To run only the backend container, pass it a MongoDB connection string:
+
+`docker build -t courses-api .`
+
+`docker run -p 5000:5000 -e MONGO_URI="<your connection string>" courses-api`
+
+Run the tests with `npm test`.
 
 ### Deploying your application to the cloud
 

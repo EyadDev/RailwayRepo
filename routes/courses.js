@@ -42,7 +42,7 @@ router.delete("/:title", async (req, res) => {
 
     const deletedCourse = await Courses.deleteOne({Title: req.params.title});
 
-    if(deletedCourse.matchedCount === 0) return res.status(404).send(`Course with title ${req.params.title} was not found`);
+    if(deletedCourse.deletedCount === 0) return res.status(404).send(`Course with title ${req.params.title} was not found`);
 
     res.send(deletedCourse);
 });
