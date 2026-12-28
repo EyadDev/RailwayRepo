@@ -22,7 +22,7 @@ WORKDIR /usr/src/app
 # into this layer.
 COPY package.json package-lock.json ./
 
-RUN --mount=type=cache,target=/root/.npm \
+RUN --mount=type=cache,id=npm,target=/root/.npm \
     npm ci
 
 # Run the application as a non-root user.
